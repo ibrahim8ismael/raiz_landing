@@ -88,7 +88,7 @@ html[lang="en"] body {
 
 /* Five type steps */
 .t-display {
-  font-size: clamp(64px, 12.4vw, 196px);
+  font-size: clamp(60px, 10.6vw, 168px);
   line-height: 0.95;
   letter-spacing: -0.02em;
   font-weight: 900;
@@ -180,6 +180,7 @@ html[dir="ltr"] .btn:hover .arrow {
 }
 .mask-line > span {
   display: block;
+  white-space: nowrap;
 }
 html.js .mask-line > span {
   transform: translateY(105%);

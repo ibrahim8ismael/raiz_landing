@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { LINKS } from "@/lib/content";
+import { BOOK_CALL } from "@/lib/content-v2";
 import { useLang } from "./LangProvider";
 
 export function Replaces() {
@@ -36,7 +37,7 @@ export function Replaces() {
 }
 
 export function Faq() {
-  const f = useLang().t.faq;
+  const f = useLang().x.faq;
   return (
     <section id="faq" className="scroll-mt-0">
       <div className="frame flex h-[30svh] items-end bg-accent pb-8 text-accent-ink md:h-[40svh] md:pb-12">
@@ -61,7 +62,7 @@ export function Faq() {
 }
 
 export function Cta() {
-  const c = useLang().t.cta;
+  const c = useLang().x.cta;
   return (
     <section className="frame relative z-10 flex min-h-[80svh] flex-col justify-between bg-ink pt-[clamp(72px,10vw,140px)] pb-10 text-bg md:min-h-[90svh]">
       <h2 className="text-[15vw] leading-[0.95] font-black tracking-tight md:text-[9vw]" data-reveal>
@@ -79,6 +80,9 @@ export function Cta() {
           <a href={LINKS.instructorSignup} className="btn w-full md:w-auto">
             {c.button}
             <ArrowLeft className="arrow size-5" aria-hidden />
+          </a>
+          <a href={BOOK_CALL} className="link mt-4 flex min-h-11 items-center justify-center text-[17px] font-bold md:justify-end">
+            {c.button2}
           </a>
         </div>
       </div>

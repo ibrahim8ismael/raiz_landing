@@ -5,7 +5,10 @@ import { Showcase } from "@/components/Showcase";
 import { Journey } from "@/components/Journey";
 import { Students } from "@/components/Students";
 import { Publish } from "@/components/Publish";
-import { Replaces, Faq, Cta, Footer } from "@/components/Closing";
+import { Faq, Cta, Footer } from "@/components/Closing";
+import { Earnings } from "@/components/Earnings";
+import { Compare } from "@/components/Compare";
+import { Support } from "@/components/Support";
 
 export default function Home() {
   return (
@@ -16,10 +19,12 @@ export default function Home() {
         <Hero />
         <main>
           <Showcase />
+          <Earnings />
           <Journey />
           <Students />
           <Publish />
-          <Replaces />
+          <Compare />
+          <Support />
           <Faq />
           <Cta />
         </main>

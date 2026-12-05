@@ -2,8 +2,9 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { DICT, type Dict, type Lang } from "@/lib/content";
+import { EXTRA, type Extra } from "@/lib/content-v2";
 
-type Ctx = { lang: Lang; t: Dict; toggle: () => void };
+type Ctx = { lang: Lang; t: Dict; x: Extra; toggle: () => void };
 
 const LangContext = createContext<Ctx | null>(null);
 
@@ -32,7 +33,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   const toggle = () => setLang((l) => (l === "ar" ? "en" : "ar"));
 
   return (
-    <LangContext.Provider value={{ lang, t: DICT[lang], toggle }}>
+    <LangContext.Provider value={{ lang, t: DICT[lang], x: EXTRA[lang], toggle }}>
       {children}
     </LangContext.Provider>
   );

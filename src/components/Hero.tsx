@@ -2,18 +2,19 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { LINKS } from "@/lib/content";
+import { BOOK_CALL } from "@/lib/content-v2";
 import { useLang } from "./LangProvider";
 
 export function Hero() {
-  const { t, toggle } = useLang();
+  const { t, x, toggle } = useLang();
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "#outputs", label: t.nav.outputs },
-    { href: "#journey", label: t.nav.journey },
-    { href: "#publish", label: t.nav.publish },
-    { href: "#faq", label: t.nav.faq },
+    { href: "#outputs", label: x.nav.outputs },
+    { href: "#earnings", label: x.nav.earnings },
+    { href: "#compare", label: x.nav.compare },
+    { href: "#faq", label: x.nav.faq },
   ];
 
   return (
@@ -71,7 +72,7 @@ export function Hero() {
             className="hidden h-14 w-auto self-start md:block"
             priority
           />
-          <div className="hero-after order-2 mt-8 md:order-none md:mt-[18svh]">
+          <div className="hero-after order-2 mt-8 md:order-none md:mt-[14svh]">
             <p className="t-md max-w-[26ch] text-ink md:text-[22px] md:leading-[1.45]">
               {t.hero.sub}
             </p>
@@ -79,6 +80,20 @@ export function Hero() {
               {t.hero.cta}
               <ArrowLeft className="arrow size-5" aria-hidden />
             </a>
+            <a
+              href={BOOK_CALL}
+              className="link mt-4 flex min-h-11 items-center justify-center text-[17px] font-bold text-ink md:mt-0 md:ms-6 md:inline-flex"
+            >
+              {x.hero.cta2}
+            </a>
+            <ul className="mt-10 space-y-2 md:mt-12">
+              {x.hero.facts.map((f) => (
+                <li key={f} className="t-sm flex items-center gap-2 text-ink-soft">
+                  <Check className="size-4 shrink-0 text-teal" aria-hidden />
+                  {f}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

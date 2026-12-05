@@ -10,12 +10,11 @@ export function Publish() {
   const { t, lang } = useLang();
   const p = t.publish;
   const c = p.card;
-  const [price, setPrice] = useState(600);
+  const price = 600;
   const [isPrivate, setPrivate] = useState(false);
   const [join, setJoin] = useState(0);
   const [count, setCount] = useState(20);
   const [qLang, setQLang] = useState(0);
-  const priceId = useId();
   const countId = useId();
 
   const fmt = (n: number) => n.toLocaleString("en-US");
@@ -80,22 +79,6 @@ export function Publish() {
           <h2 className="t-xl mt-14 md:mt-[72px]" data-reveal>
             {p.heading}
           </h2>
-
-          <Block title={p.blocks.price.title} body={p.blocks.price.body}>
-            <label htmlFor={priceId} className="t-sm flex justify-between font-bold">
-              <span>{p.blocks.price.label}</span>
-              <span className="latin">{priceText}</span>
-            </label>
-            <input
-              id={priceId}
-              type="range"
-              min={50}
-              max={3000}
-              step={50}
-              value={price}
-              onChange={(e) => setPrice(Number(e.target.value))}
-            />
-          </Block>
 
           <Block title={p.blocks.visibility.title} body={p.blocks.visibility.body}>
             <Segmented
