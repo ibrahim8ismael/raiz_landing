@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
+/* Raiz College brand tokens (from apps/college/src/app/globals.css, dark theme) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070d14;
+  --surface: #0c131b;
+  --surface-2: #151c26;
+  --ink: #f1f4f7;
+  --ink-soft: #cdd1d8;
+  --muted: #9299a1;
+  --accent: #e8b250;
+  --accent-ink: #1a1204;
+  --teal: #54c8b1;
+  --coral: #f47c6e;
+  --paper: #f7f8fc;
+  --paper-2: #edf0f7;
+  --paper-ink: #0f1623;
+  --paper-soft: #566070;
+  --margin: 32px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 767px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --margin: 20px;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-teal: var(--teal);
+  --color-coral: var(--coral);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-soft: var(--paper-soft);
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-cairo), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Latin text and numbers in Inter; Arabic stays in Cairo */
+html[lang="en"] body {
+  font-family: var(--font-inter), var(--font-cairo), system-ui, sans-serif;
+}
+.latin {
+  font-family: var(--font-inter), var(--font-cairo), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The page frame: one pair of margins, one 12-column grid */
+.frame {
+  padding-inline: var(--margin);
+}
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+/* Five type steps */
+.t-display {
+  font-size: clamp(64px, 12.4vw, 196px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+html[lang="en"] .t-display {
+  font-size: clamp(56px, 7.6vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+.t-xl {
+  font-size: clamp(34px, 3.8vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+}
+html[lang="en"] .t-xl {
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.t-lg {
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.t-md {
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.55;
+}
+.t-sm {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Buttons: flat, square corners, decided once */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding-inline: 28px;
+  font-weight: 800;
+  font-size: 17px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 160ms ease;
+}
+.btn:hover {
+  background: #f0c46e;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+.btn .arrow {
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover .arrow {
+  transform: translateX(-4px);
+}
+html[dir="ltr"] .btn .arrow {
+  transform: scaleX(-1);
+}
+html[dir="ltr"] .btn:hover .arrow {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+.link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: transparent;
+  transition:
+    text-decoration-color 160ms ease,
+    color 160ms ease;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Masked headline (signature move) */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mask-line > span {
+  display: block;
+}
+html.js .mask-line > span {
+  transform: translateY(105%);
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+html.js .mask-line:nth-child(2) > span {
+  animation-delay: 110ms;
+}
+html.js .hero-after {
+  opacity: 0;
+  animation: fadeup 700ms cubic-bezier(0.16, 1, 0.3, 1) 520ms forwards;
+}
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Section entrances: hidden only when JS runs, staggered by --i */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+html.js [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The one moving picture: slow drift on the hero screenshot */
+.drift {
+  animation: drift 24s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+@keyframes drift {
+  from {
+    transform: scale(1.02) translateY(0);
+  }
+  to {
+    transform: scale(1.06) translateY(-2%);
+  }
+}
+
+/* Showcase sheet swap */
+.sheet-enter {
+  animation: sheetin 220ms ease-out;
+}
+@keyframes sheetin {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Range input in brand colours */
+input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .mask-line > span,
+  html.js .hero-after {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+  html.js [data-reveal] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  .drift,
+  .sheet-enter {
+    animation: none;
+  }
+  .btn,
+  .btn .arrow {
+    transition: none;
+  }
 }
