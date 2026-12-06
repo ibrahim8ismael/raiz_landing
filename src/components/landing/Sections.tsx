@@ -29,6 +29,7 @@ import {
 import { useLang } from "@/components/LangProvider";
 import { URLS } from "@/lib/content-v3";
 import { Rail } from "./Rail";
+import { useInView, useTween } from "./motion";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -63,10 +64,10 @@ export function WhoTeaches() {
             key={it.t}
             data-reveal
             style={{ "--i": i } as React.CSSProperties}
-            className="border-line flex w-[240px] flex-col rounded-2xl border bg-white p-6 md:w-[260px]"
+            className="lift border-line flex w-[240px] flex-col rounded-2xl border bg-white p-6 md:w-[260px]"
           >
             <span
-              className={`grid size-14 place-items-center rounded-2xl ${TINTS[i % TINTS.length]}`}
+              className={`tile grid size-14 place-items-center rounded-2xl ${TINTS[i % TINTS.length]}`}
             >
               <Icon size={26} aria-hidden />
             </span>
@@ -89,6 +90,9 @@ export function Earnings() {
   const [students, setStudents] = useState(150);
   const [price, setPrice] = useState(600);
   const total = courses * students * price;
+  const [box, seen] = useInView<HTMLDivElement>();
+  // Counts up from zero the first time the card is seen, then eases between values.
+  const shown = useTween(seen ? total : 0, seen ? 700 : 0);
 
   const rows = [
     {
@@ -155,21 +159,26 @@ export function Earnings() {
 
         <div
           data-reveal
+          ref={box}
           style={{ "--i": 1 } as React.CSSProperties}
           className="bg-navy flex flex-col rounded-2xl p-7 text-white md:p-9"
         >
           <p className="text-[15px] font-bold text-white/70">{e.total}</p>
+          <span className="sr-only" aria-live="polite">
+            {fmt(total)} {e.egp}
+          </span>
           <p
-            className="latin text-gold mt-2 text-[clamp(40px,5vw,60px)] leading-none font-black tracking-tight"
-            aria-live="polite"
+            key={total}
+            aria-hidden
+            className="pop latin text-gold mt-2 text-[clamp(40px,5vw,60px)] leading-none font-black tracking-tight ltr:origin-left rtl:origin-right"
           >
-            {fmt(total)}
+            {fmt(shown)}
             <span className="ms-2 text-[20px] font-bold text-white/80">
               {e.egp}
             </span>
           </p>
           <p className="mt-3 text-[15px] text-white/70">
-            {e.perMonth(`${fmt(total / 4)} ${e.egp}`)}
+            {e.perMonth(`${fmt(shown / 4)} ${e.egp}`)}
           </p>
           <ul className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14.5px] text-white/80">
             {e.notes.map((n) => (
@@ -210,7 +219,7 @@ export function DemoBanner() {
             alt=""
             width={640}
             height={640}
-            className="hidden size-20 shrink-0 rounded-full border-4 border-white/60 object-cover sm:block"
+            className="bob hidden size-20 shrink-0 rounded-full border-4 border-white/60 object-cover sm:block"
           />
           <div>
             <h2 className="text-[clamp(22px,2.4vw,30px)] leading-snug font-extrabold">
@@ -249,10 +258,10 @@ export function WhatIs() {
                 key={it.t}
                 data-reveal
                 style={{ "--i": i } as React.CSSProperties}
-                className="rounded-2xl bg-white p-6 shadow-[0_1px_0_var(--line)] sm:last:col-span-2 lg:last:col-span-1"
+                className="lift rounded-2xl bg-white p-6 shadow-[0_1px_0_var(--line)] sm:last:col-span-2 lg:last:col-span-1"
               >
                 <span
-                  className={`grid size-12 place-items-center rounded-xl ${TINTS[i]}`}
+                  className={`tile grid size-12 place-items-center rounded-xl ${TINTS[i]}`}
                 >
                   <Icon size={24} aria-hidden />
                 </span>
@@ -301,7 +310,7 @@ export function Tools() {
           key={it.t}
           data-reveal
           style={{ "--i": i } as React.CSSProperties}
-          className="border-line flex w-[300px] flex-col overflow-hidden rounded-2xl border bg-white md:w-[400px]"
+          className="lift border-line flex w-[300px] flex-col overflow-hidden rounded-2xl border bg-white md:w-[400px]"
         >
           <div className="bg-navy aspect-[16/10] overflow-hidden">
             <Image
@@ -310,7 +319,7 @@ export function Tools() {
               width={2560}
               height={1600}
               sizes="400px"
-              className="size-full object-cover object-top"
+              className="zoom size-full object-cover object-top"
             />
           </div>
           <div className="flex flex-1 flex-col p-5 md:p-6">
@@ -355,9 +364,9 @@ export function Sell() {
               key={it.t}
               data-reveal
               style={{ "--i": i } as React.CSSProperties}
-              className="border-line flex flex-col rounded-2xl border bg-white p-6 transition-shadow hover:shadow-[0_12px_32px_-16px_rgb(12_26_46/0.25)]"
+              className="lift border-line flex flex-col rounded-2xl border bg-white p-6"
             >
-              <Icon size={28} className="text-navy" aria-hidden />
+              <Icon size={28} className="tile text-navy" aria-hidden />
               <h3 className="mt-4 text-[19px] font-extrabold">{it.t}</h3>
               <p className="text-muted mt-1.5 mb-6 text-[15px] leading-relaxed">
                 {it.d}
@@ -402,9 +411,9 @@ export function Team() {
                 key={it.t}
                 data-reveal
                 style={{ "--i": i } as React.CSSProperties}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                className="lift hover:border-gold/40 rounded-2xl border border-white/10 bg-white/[0.04] p-6"
               >
-                <span className="bg-gold text-gold-ink grid size-12 place-items-center rounded-xl">
+                <span className="tile bg-gold text-gold-ink grid size-12 place-items-center rounded-xl">
                   <Icon size={24} aria-hidden />
                 </span>
                 <h3 className="mt-5 text-[18px] font-extrabold">{it.t}</h3>
@@ -459,7 +468,7 @@ export function Students() {
               className="h-auto w-full"
             />
           </div>
-          <div className="border-navy absolute bottom-0 w-[28%] max-w-[170px] overflow-hidden rounded-[22px] border-[5px] shadow-2xl ltr:right-0 rtl:left-0">
+          <div className="float border-navy absolute bottom-0 w-[28%] max-w-[170px] overflow-hidden rounded-[22px] border-[5px] shadow-2xl ltr:right-0 rtl:left-0">
             <Image
               src="/shots/mobile-join.webp"
               alt={s.mobileAlt}
@@ -475,27 +484,57 @@ export function Students() {
   );
 }
 
-/* ---------- Subjects grid ---------- */
-export function Subjects() {
-  const { c } = useLang();
+/* ---------- Subjects: two marquee rows ---------- */
+function MarqueeRow({
+  items,
+  reverse,
+}: {
+  items: string[];
+  reverse?: boolean;
+}) {
+  // The track runs LTR for the loop maths; each chip keeps the page direction.
+  const { lang } = useLang();
+  const dir = lang === "ar" ? "rtl" : "ltr";
+  const chip =
+    "shrink-0 rounded-xl bg-white px-5 py-3.5 text-[15.5px] font-bold shadow-[0_1px_0_var(--line)]";
   return (
-    <section className="bg-soft py-16 md:py-20">
-      <div className="wrap">
-        <h2 data-reveal className="h-sec text-center">
-          {c.subjects.title}
-        </h2>
-        <ul className="mx-auto mt-10 grid max-w-[1040px] grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {c.subjects.items.map((s, i) => (
-            <li
-              key={s}
-              data-reveal
-              style={{ "--i": i % 4 } as React.CSSProperties}
-              className="rounded-xl bg-white px-4 py-4 text-center text-[15.5px] font-bold shadow-[0_1px_0_var(--line)]"
-            >
+    <div className="marquee" dir="ltr">
+      <div className={`marquee-track ${reverse ? "rev" : ""}`}>
+        <ul className="flex gap-3">
+          {items.map((s) => (
+            <li key={s} dir={dir} className={chip}>
               {s}
             </li>
           ))}
         </ul>
+        {/* Duplicate for a seamless loop; hidden from screen readers */}
+        <ul className="marquee-dup flex gap-3" aria-hidden>
+          {items.map((s) => (
+            <li key={s} dir={dir} className={chip}>
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export function Subjects() {
+  const { c } = useLang();
+  const all = c.subjects.items;
+  const half = Math.ceil(all.length / 2);
+  return (
+    <section className="bg-soft py-16 md:py-20">
+      <h2 data-reveal className="h-sec wrap text-center">
+        {c.subjects.title}
+      </h2>
+      <div
+        data-reveal
+        className="mx-auto mt-10 flex max-w-[1400px] flex-col gap-3"
+      >
+        <MarqueeRow items={all.slice(0, half)} />
+        <MarqueeRow items={all.slice(half)} reverse />
       </div>
     </section>
   );
@@ -546,7 +585,7 @@ export function CtaBand() {
       >
         <div
           aria-hidden
-          className="bg-gold/10 pointer-events-none absolute -bottom-48 left-1/2 size-[560px] -translate-x-1/2 rounded-full blur-3xl"
+          className="glow bg-gold/10 pointer-events-none absolute -bottom-48 left-1/2 size-[560px] -translate-x-1/2 rounded-full blur-3xl"
         />
         <div className="relative">
           <h2 className="h-sec mx-auto max-w-[720px] text-balance">

@@ -242,6 +242,263 @@ input[type="range"] {
   cursor: pointer;
 }
 
+/* ===== Motion ===== */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  interpolate-size: allow-keywords;
+}
+
+/* Hero entrance: pieces fade up in order (--d), title rises word by word (--w) */
+.word {
+  display: inline-block;
+}
+html.js .enter {
+  opacity: 0;
+  animation: enter 800ms var(--ease) forwards;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+html.js .word {
+  opacity: 0;
+  animation: word 900ms var(--ease) forwards;
+  animation-delay: calc(var(--w, 0) * 85ms + 180ms);
+}
+html.js .shot-in {
+  opacity: 0;
+  animation: shotin 1200ms var(--ease) 380ms forwards;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes shotin {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateX(14deg) translateY(48px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Gentle float for the hero screenshot */
+.float {
+  animation: float 7s ease-in-out 1.6s infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Badge dot ping */
+.ping {
+  position: relative;
+}
+.ping::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Decorative glows drift slowly */
+.glow {
+  animation: glow 14s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-60px, 50px) scale(1.15);
+  }
+}
+
+/* Gold buttons: a light sweep on hover, and every few seconds on .shine */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+}
+.btn-gold:hover::after {
+  animation: sweep 800ms var(--ease);
+}
+.btn-gold.shine::after {
+  animation: sweep 1100ms var(--ease) 2.4s;
+}
+.btn-gold.shine:hover::after {
+  animation: sweep 800ms var(--ease);
+}
+@keyframes sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Arrows nudge forward on hover */
+.btn .fwd {
+  transition: translate 220ms var(--ease);
+}
+.btn:hover .fwd {
+  translate: -4px 0;
+}
+html[dir="ltr"] .btn:hover .fwd {
+  translate: 4px 0;
+}
+
+/* Cards lift; icon tiles tilt */
+/* uses `translate` so it never fights the reveal `transform` */
+.lift {
+  transition:
+    translate 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    border-color 300ms ease;
+}
+html.js [data-reveal].lift {
+  transition:
+    opacity 650ms var(--ease),
+    transform 650ms var(--ease),
+    translate 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    border-color 300ms ease;
+  transition-delay:
+    calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s, 0s, 0s;
+}
+.lift:hover {
+  translate: 0 -6px;
+  box-shadow: 0 18px 40px -20px rgb(12 26 46 / 0.35);
+}
+.tile {
+  transition: transform 400ms var(--ease);
+}
+.lift:hover .tile {
+  transform: rotate(-8deg) scale(1.1);
+}
+.zoom {
+  transition: transform 700ms var(--ease);
+}
+.lift:hover .zoom {
+  transform: scale(1.05);
+}
+
+/* Earnings total pops when it changes */
+.pop {
+  animation: pop 380ms var(--ease);
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.04);
+  }
+}
+
+/* Subjects marquee: two rows, opposite directions, pause on hover */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  animation: marquee var(--speed, 40s) linear infinite;
+}
+.marquee-track.rev {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
+}
+
+/* FAQ opens smoothly where the browser supports it */
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 350ms var(--ease),
+    content-visibility 350ms allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+
+/* Scroll progress line under the header (scroll-driven, no JS) */
+.progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: grow linear both;
+  animation-timeline: scroll(root);
+}
+html[dir="rtl"] .progress {
+  transform-origin: 100% 50%;
+}
+@supports not (animation-timeline: scroll()) {
+  .progress {
+    display: none;
+  }
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -250,8 +507,50 @@ input[type="range"] {
     transform: none;
     transition: opacity 300ms ease;
   }
-  .bob {
+  .bob,
+  .float,
+  .glow,
+  .ping::after,
+  .pop,
+  .marquee-track,
+  .progress,
+  .btn-gold::after {
+    animation: none !important;
+  }
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+    padding-inline: 20px;
+  }
+  .marquee-track > ul:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-dup {
+    display: none !important;
+  }
+  html.js .enter,
+  html.js .word,
+  html.js .shot-in {
     animation: none;
+    opacity: 1;
+  }
+  .lift,
+  html.js [data-reveal].lift,
+  .tile,
+  .zoom,
+  .btn .fwd,
+  details::details-content {
+    transition: none;
+  }
+  .lift:hover {
+    translate: none;
+  }
+  .lift:hover .tile,
+  .lift:hover .zoom {
+    transform: none;
   }
   .btn,
   .faq-icon {

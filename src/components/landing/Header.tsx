@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Globe, Menu, X } from "lucide-react";
 import { useLang } from "@/components/LangProvider";
 import { URLS } from "@/lib/content-v3";
@@ -10,9 +10,24 @@ export function Header() {
   const { c, toggle } = useLang();
   const h = c.header;
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="border-line sticky top-0 z-40 border-b bg-white/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 border-b backdrop-blur transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? "border-line bg-white/85 shadow-[0_8px_30px_-18px_rgb(12_26_46/0.35)]"
+          : "border-transparent bg-white"
+      }`}
+    >
+      <span className="progress" aria-hidden />
       <div className="wrap flex h-[72px] items-center gap-6">
         <a href="#top" className="shrink-0" aria-label="Raiz College">
           <Image
@@ -69,7 +84,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="wrap border-line flex flex-col gap-1 border-t pt-3 pb-5 lg:hidden">
+        <nav className="enter wrap border-line flex flex-col gap-1 border-t pt-3 pb-5 lg:hidden">
           {h.links.map((l) => (
             <a
               key={l.href}
