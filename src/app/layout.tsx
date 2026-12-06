@@ -16,12 +16,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raizlearn.com"),
-  title: "رايز كولدج — منصة تدريس كاملة للمحاضر المستقل",
+  title: "رايز كولدج للمحاضرين — منصتك للتدريس باسمك",
   description:
-    "الفيديو والامتحانات والدفع ومتابعة الطلاب في مكان واحد باسمك. طلابك بيدفعوا ويتسجلوا لوحدهم، ومحاضرتك بتتحول لامتحان.",
+    "ارفع محاضراتك، اعمل امتحانات من محاضرتك بالذكاء الاصطناعي، وخلّي طلابك يدفعوا بفوري أو InstaPay ويتسجلوا لوحدهم. التسجيل ببلاش.",
   openGraph: {
-    title: "رايز كولدج — منصة تدريس كاملة للمحاضر المستقل",
-    description: "الفيديو والامتحانات والدفع ومتابعة الطلاب في مكان واحد باسمك.",
+    title: "رايز كولدج للمحاضرين — منصتك للتدريس باسمك",
+    description: "ارفع محاضراتك، وطلابك يدفعوا ويتسجلوا لوحدهم. التسجيل ببلاش.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
     type: "website",
     locale: "ar_EG",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070d14",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

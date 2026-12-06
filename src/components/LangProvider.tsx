@@ -1,10 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { DICT, type Dict, type Lang } from "@/lib/content";
-import { EXTRA, type Extra } from "@/lib/content-v2";
+import { V3_DICT, type Lang, type V3 } from "@/lib/content-v3";
 
-type Ctx = { lang: Lang; t: Dict; x: Extra; toggle: () => void };
+type Ctx = { lang: Lang; c: V3; toggle: () => void };
 
 const LangContext = createContext<Ctx | null>(null);
 
@@ -24,7 +23,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
     const el = document.documentElement;
     el.lang = lang;
     el.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = DICT[lang].meta.title;
+    document.title = V3_DICT[lang].meta.title;
     try {
       localStorage.setItem("raiz-lang", lang);
     } catch {}
@@ -33,7 +32,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
   const toggle = () => setLang((l) => (l === "ar" ? "en" : "ar"));
 
   return (
-    <LangContext.Provider value={{ lang, t: DICT[lang], x: EXTRA[lang], toggle }}>
+    <LangContext.Provider value={{ lang, c: V3_DICT[lang], toggle }}>
       {children}
     </LangContext.Provider>
   );

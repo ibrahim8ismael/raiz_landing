@@ -9,7 +9,9 @@ import { useEffect } from "react";
 export function RevealObserver() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) {
-      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("in"));
+      document
+        .querySelectorAll("[data-reveal]")
+        .forEach((el) => el.classList.add("in"));
       return;
     }
     const io = new IntersectionObserver(
@@ -24,7 +26,9 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
     );
     const watch = () =>
-      document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => io.observe(el));
+      document
+        .querySelectorAll("[data-reveal]:not(.in)")
+        .forEach((el) => io.observe(el));
     watch();
 
     const mo = new MutationObserver(watch);
