@@ -234,14 +234,6 @@ html.js [data-reveal].in {
   }
 }
 
-/* Range input in brand colours */
-input[type="range"] {
-  accent-color: var(--navy);
-  width: 100%;
-  height: 40px;
-  cursor: pointer;
-}
-
 /* ===== Motion ===== */
 :root {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -422,16 +414,6 @@ html.js [data-reveal].lift {
   transform: scale(1.05);
 }
 
-/* Earnings total pops when it changes */
-.pop {
-  animation: pop 380ms var(--ease);
-}
-@keyframes pop {
-  40% {
-    transform: scale(1.04);
-  }
-}
-
 /* Subjects marquee: two rows, opposite directions, pause on hover */
 .marquee {
   overflow: hidden;
@@ -511,7 +493,6 @@ html[dir="rtl"] .progress {
   .float,
   .glow,
   .ping::after,
-  .pop,
   .marquee-track,
   .progress,
   .btn-gold::after {

@@ -6,7 +6,6 @@ import { PayStrip } from "@/components/landing/Payments";
 import {
   CtaBand,
   DemoBanner,
-  Earnings,
   Faq,
   Footer,
   Students,
@@ -25,7 +24,6 @@ export default function Home() {
       <main>
         <Hero />
         <WhoTeaches />
-        <Earnings />
         <DemoBanner />
         <WhatIs />
         <Tools />

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import {
   ArrowLeft,
   Award,
@@ -24,10 +23,7 @@ import {
 import { useLang } from "@/components/LangProvider";
 import { URLS } from "@/lib/content-v3";
 import { Rail } from "./Rail";
-import { useInView, useTween } from "./motion";
 import { PayLogo } from "./Payments";
-
-const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
 /* Tints that cycle through card rows */
 const TINTS = [
@@ -78,133 +74,12 @@ export function WhoTeaches() {
   );
 }
 
-/* ---------- Earnings calculator (the search-block slot) ---------- */
-export function Earnings() {
-  const { c } = useLang();
-  const e = c.earnings;
-  const [courses, setCourses] = useState(2);
-  const [students, setStudents] = useState(150);
-  const [price, setPrice] = useState(600);
-  const total = courses * students * price;
-  const [box, seen] = useInView<HTMLDivElement>();
-  // Counts up from zero the first time the card is seen, then eases between values.
-  const shown = useTween(seen ? total : 0, seen ? 700 : 0);
-
-  const rows = [
-    {
-      label: e.courses,
-      value: courses,
-      set: setCourses,
-      min: 1,
-      max: 8,
-      step: 1,
-      unit: "",
-    },
-    {
-      label: e.students,
-      value: students,
-      set: setStudents,
-      min: 10,
-      max: 1000,
-      step: 10,
-      unit: "",
-    },
-    {
-      label: e.price,
-      value: price,
-      set: setPrice,
-      min: 50,
-      max: 3000,
-      step: 50,
-      unit: e.egp,
-    },
-  ];
-
-  return (
-    <section id="earnings" className="wrap py-4">
-      <div className="bg-soft grid gap-8 rounded-[28px] p-6 md:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-        <div data-reveal>
-          <h2 className="h-sec">{e.title}</h2>
-          <p className="text-muted mt-2 text-[17px]">{e.sub}</p>
-          <div className="mt-8 flex flex-col gap-5">
-            {rows.map((r) => (
-              <label key={r.label} className="block">
-                <span className="flex items-baseline justify-between gap-4 text-[15px] font-bold">
-                  {r.label}
-                  <span className="latin text-ink text-[20px] font-extrabold">
-                    {fmt(r.value)}
-                    {r.unit && (
-                      <span className="text-muted ms-1 text-sm font-semibold">
-                        {r.unit}
-                      </span>
-                    )}
-                  </span>
-                </span>
-                <input
-                  type="range"
-                  min={r.min}
-                  max={r.max}
-                  step={r.step}
-                  value={r.value}
-                  onChange={(ev) => r.set(Number(ev.target.value))}
-                />
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div
-          data-reveal
-          ref={box}
-          style={{ "--i": 1 } as React.CSSProperties}
-          className="bg-navy flex flex-col rounded-2xl p-7 text-white md:p-9"
-        >
-          <p className="text-[15px] font-bold text-white/70">{e.total}</p>
-          <span className="sr-only" aria-live="polite">
-            {fmt(total)} {e.egp}
-          </span>
-          <p
-            key={total}
-            aria-hidden
-            className="pop latin text-gold mt-2 text-[clamp(40px,5vw,60px)] leading-none font-black tracking-tight ltr:origin-left rtl:origin-right"
-          >
-            {fmt(shown)}
-            <span className="ms-2 text-[20px] font-bold text-white/80">
-              {e.egp}
-            </span>
-          </p>
-          <p className="mt-3 text-[15px] text-white/70">
-            {e.perMonth(`${fmt(shown / 4)} ${e.egp}`)}
-          </p>
-          <ul className="mt-7 flex flex-col gap-3 border-t border-white/10 pt-6 text-[14.5px] text-white/80">
-            {e.notes.map((n) => (
-              <li key={n} className="flex gap-2.5">
-                <Check
-                  size={18}
-                  className="text-green mt-0.5 shrink-0"
-                  strokeWidth={3}
-                  aria-hidden
-                />
-                {n}
-              </li>
-            ))}
-          </ul>
-          <a href={URLS.signup} className="btn btn-gold mt-8 self-start">
-            {e.cta}
-            <ArrowLeft size={18} className="fwd" aria-hidden />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Demo banner (second promo banner) ---------- */
 export function DemoBanner() {
   const { c } = useLang();
   const d = c.demoBanner;
   return (
-    <section className="wrap py-16 md:py-20">
+    <section className="wrap pb-16 md:pb-20">
       <div
         data-reveal
         className="bg-gold text-gold-ink flex flex-col items-start gap-6 rounded-[24px] px-7 py-9 md:flex-row md:items-center md:justify-between md:px-12"

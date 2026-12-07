@@ -27,7 +27,6 @@ const ar = {
   header: {
     links: [
       { href: "#features", label: "المميزات" },
-      { href: "#earnings", label: "أرباحك" },
       { href: "#tools", label: "الأدوات" },
       { href: "#faq", label: "الأسئلة" },
     ],
@@ -61,22 +60,6 @@ const ar = {
       { t: "صانع كورسات تقنية", d: "برمجة وتصميم وتحليل بيانات." },
       { t: "مدرب مهارات", d: "مهارات شغل وعرض وتواصل." },
     ],
-  },
-  earnings: {
-    title: "احسب دخلك في الترم",
-    sub: "حرّك الأرقام. دي أرقامك انت، مش توقعاتنا.",
-    courses: "عدد الكورسات",
-    students: "طلاب في كل كورس",
-    price: "سعر الكورس",
-    egp: "ج.م",
-    total: "مبيعاتك في الترم",
-    perMonth: (n: string) => `حوالي ${n} في الشهر على ترم 4 شهور`,
-    notes: [
-      "رسوم الدفع على الطالب، فسعرك بيوصلك كامل قبل نسبة المنصة.",
-      "نسبة المنصة مكتوبة في اتفاقيتك قبل ما تنشر.",
-      "مفيش اشتراك شهري، والتسجيل وتجهيز المحتوى ببلاش.",
-    ],
-    cta: "ابدأ ببلاش",
   },
   payStrip: {
     title: "طلابك بيدفعوا بالطريقة اللي تريحهم",
@@ -275,7 +258,6 @@ const en: V3 = {
   header: {
     links: [
       { href: "#features", label: "Features" },
-      { href: "#earnings", label: "Earnings" },
       { href: "#tools", label: "Tools" },
       { href: "#faq", label: "Questions" },
     ],
@@ -321,22 +303,6 @@ const en: V3 = {
         d: "Workplace, presentation and communication skills.",
       },
     ],
-  },
-  earnings: {
-    title: "Work out your semester",
-    sub: "Move the numbers. They are yours, not our estimate.",
-    courses: "Courses",
-    students: "Students per course",
-    price: "Course price",
-    egp: "EGP",
-    total: "Your sales this semester",
-    perMonth: (n: string) => `About ${n} a month over a 4-month semester`,
-    notes: [
-      "Payment fees are paid by the student, so your price reaches you in full before the platform's share.",
-      "The platform's share is written in your agreement before you publish.",
-      "No monthly subscription; signing up and preparing content is free.",
-    ],
-    cta: "Start free",
   },
   payStrip: {
     title: "Students pay the way that suits them",
