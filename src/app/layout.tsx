@@ -16,11 +16,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://raizlearn.com"),
-  title: "رايز كولدج للمحاضرين — منصتك للتدريس باسمك",
+  title: "Raiz College للمحاضرين — منصتك للتدريس باسمك",
   description:
     "ارفع محاضراتك، اعمل امتحانات من محاضرتك بالذكاء الاصطناعي، وخلّي طلابك يدفعوا بفوري أو InstaPay ويتسجلوا لوحدهم. التسجيل ببلاش.",
   openGraph: {
-    title: "رايز كولدج للمحاضرين — منصتك للتدريس باسمك",
+    title: "Raiz College للمحاضرين — منصتك للتدريس باسمك",
     description: "ارفع محاضراتك، وطلابك يدفعوا ويتسجلوا لوحدهم. التسجيل ببلاش.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
     type: "website",
