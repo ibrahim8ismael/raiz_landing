@@ -5,18 +5,13 @@ import { useState } from "react";
 import {
   ArrowLeft,
   Award,
-  BookOpenText,
   Bot,
   Check,
   ChartLine,
   CodeXml,
   CreditCard,
-  FileQuestion,
   GraduationCap,
   Languages,
-  Layers,
-  MessageCircle,
-  Package,
   Plus,
   Presentation,
   Radio,
@@ -30,6 +25,7 @@ import { useLang } from "@/components/LangProvider";
 import { URLS } from "@/lib/content-v3";
 import { Rail } from "./Rail";
 import { useInView, useTween } from "./motion";
+import { PayLogo } from "./Payments";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -344,55 +340,8 @@ export function Tools() {
   );
 }
 
-/* ---------- What you sell (bundles slot) ---------- */
-const SELL_ICONS = [Layers, FileQuestion, BookOpenText, Package];
-
-export function Sell() {
-  const { c } = useLang();
-  const s = c.sell;
-  return (
-    <section className="wrap pb-16 md:pb-24">
-      <div data-reveal>
-        <h2 className="h-sec">{s.title}</h2>
-        <p className="text-muted mt-2 text-[17px]">{s.sub}</p>
-      </div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {s.items.map((it, i) => {
-          const Icon = SELL_ICONS[i];
-          return (
-            <article
-              key={it.t}
-              data-reveal
-              style={{ "--i": i } as React.CSSProperties}
-              className="lift border-line flex flex-col rounded-2xl border bg-white p-6"
-            >
-              <Icon size={28} className="tile text-navy" aria-hidden />
-              <h3 className="mt-4 text-[19px] font-extrabold">{it.t}</h3>
-              <p className="text-muted mt-1.5 mb-6 text-[15px] leading-relaxed">
-                {it.d}
-              </p>
-              <p className="border-line mt-auto flex items-baseline gap-1.5 border-t pt-4">
-                <span className="text-muted text-[13px] font-semibold">
-                  {s.example}
-                </span>
-                <span className="latin text-[26px] font-black">{it.price}</span>
-                <span className="text-muted text-[14px] font-bold">
-                  {s.egp}
-                </span>
-              </p>
-            </article>
-          );
-        })}
-      </div>
-      <p data-reveal className="text-muted mt-6 text-[15px] font-semibold">
-        {s.extras}
-      </p>
-    </section>
-  );
-}
-
 /* ---------- Team (door-to-door slot) ---------- */
-const TEAM_ICONS = [Truck, Bot, MessageCircle, Wallet];
+const TEAM_ICONS = [Truck, Bot, null, Wallet];
 
 export function Team() {
   const { c } = useLang();
@@ -405,7 +354,7 @@ export function Team() {
         </h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.items.map((it, i) => {
-            const Icon = TEAM_ICONS[i];
+            const Icon = TEAM_ICONS[i] ?? Truck;
             return (
               <article
                 key={it.t}
@@ -413,9 +362,31 @@ export function Team() {
                 style={{ "--i": i } as React.CSSProperties}
                 className="lift hover:border-gold/40 rounded-2xl border border-white/10 bg-white/[0.04] p-6"
               >
-                <span className="tile bg-gold text-gold-ink grid size-12 place-items-center rounded-xl">
-                  <Icon size={24} aria-hidden />
-                </span>
+                {i === 2 ? (
+                  // Support card shows the real WhatsApp and Telegram marks
+                  <span className="tile inline-flex h-12 items-center gap-2.5 rounded-xl bg-white px-3">
+                    <Image
+                      src="/brand/social/whatsapp.svg"
+                      alt=""
+                      width={24}
+                      height={24}
+                      unoptimized
+                      className="size-6"
+                    />
+                    <Image
+                      src="/brand/social/telegram.svg"
+                      alt=""
+                      width={24}
+                      height={24}
+                      unoptimized
+                      className="size-6"
+                    />
+                  </span>
+                ) : (
+                  <span className="tile bg-gold text-gold-ink grid size-12 place-items-center rounded-xl">
+                    <Icon size={24} aria-hidden />
+                  </span>
+                )}
                 <h3 className="mt-5 text-[18px] font-extrabold">{it.t}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/70">
                   {it.d}
@@ -578,7 +549,7 @@ export function CtaBand() {
   const { c } = useLang();
   const t = c.cta;
   return (
-    <section className="wrap pb-16 md:pb-24">
+    <section className="wrap py-16 md:py-24">
       <div
         data-reveal
         className="bg-navy relative overflow-hidden rounded-[28px] px-7 py-12 text-center text-white md:px-12 md:py-16"
@@ -647,12 +618,12 @@ export function Footer() {
       <div className="wrap border-line flex flex-col gap-5 border-t py-7 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-muted me-2 text-[14px] font-bold">{f.pay}</span>
-          {f.payments.map((p) => (
+          {f.payments.map((p, i) => (
             <span
               key={p}
-              className="border-line rounded-lg border bg-white px-3 py-1.5 text-[13px] font-bold"
+              className="border-line grid h-10 min-w-[76px] place-items-center rounded-lg border bg-white px-3"
             >
-              {p}
+              <PayLogo i={i} small />
             </span>
           ))}
         </div>

@@ -2,13 +2,13 @@ import { LangProvider } from "@/components/LangProvider";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
+import { PayStrip } from "@/components/landing/Payments";
 import {
   CtaBand,
   DemoBanner,
   Earnings,
   Faq,
   Footer,
-  Sell,
   Students,
   Subjects,
   Team,
@@ -29,11 +29,11 @@ export default function Home() {
         <DemoBanner />
         <WhatIs />
         <Tools />
-        <Sell />
         <Team />
         <Students />
         <Subjects />
         <Faq />
+        <PayStrip />
         <CtaBand />
       </main>
       <Footer />

@@ -78,6 +78,10 @@ const ar = {
     ],
     cta: "ابدأ ببلاش",
   },
+  payStrip: {
+    title: "طلابك بيدفعوا بالطريقة اللي تريحهم",
+    sub: "والفلوس بتدخل رصيدك، والطالب بيتسجل في الكورس لوحده.",
+  },
   demoBanner: {
     title: "شوف المنصة كاملة قبل ما تسجّل",
     sub: "الديمو نسخة كاملة بمحتوى تجريبي، من غير حساب ومن غير بيانات.",
@@ -135,35 +139,6 @@ const ar = {
         tags: ["مسار", "تقدّم"],
       },
     ],
-  },
-  sell: {
-    title: "تبيع إيه على رايز؟",
-    sub: "كل حاجة ليها سعر انت اللي بتحدده.",
-    example: "مثال",
-    egp: "ج.م",
-    items: [
-      {
-        t: "كورس كامل",
-        d: "فيديوهات وملازم وتمارين وامتحانات، مرتبين في مسار.",
-        price: "600",
-      },
-      {
-        t: "بنك أسئلة أو امتحان",
-        d: "امتحانات بتوقيت وتصحيح تلقائي، تتباع لوحدها.",
-        price: "80",
-      },
-      {
-        t: "ملزمة تفاعلية",
-        d: "الـPDF بتاعك بيتحوّل لمذاكرة تفاعلية.",
-        price: "50",
-      },
-      {
-        t: "باقة مراجعة",
-        d: "مراجعة نهائية قبل الامتحان بسعر خاص.",
-        price: "250",
-      },
-    ],
-    extras: "ومعاهم: كوبونات خصم بنسبتك ومدتك، وأكواد دعوة للدخول الخاص.",
   },
   team: {
     title: "فريق رايز معاك من الأول للآخر",
@@ -363,6 +338,10 @@ const en: V3 = {
     ],
     cta: "Start free",
   },
+  payStrip: {
+    title: "Students pay the way that suits them",
+    sub: "The money lands in your balance, and the student is enrolled automatically.",
+  },
   demoBanner: {
     title: "See the whole platform before you sign up",
     sub: "The demo is a full copy with sample content, no account and no data needed.",
@@ -429,36 +408,6 @@ const en: V3 = {
         tags: ["Path", "Progress"],
       },
     ],
-  },
-  sell: {
-    title: "What can you sell on Raiz?",
-    sub: "Everything has a price that you set.",
-    example: "e.g.",
-    egp: "EGP",
-    items: [
-      {
-        t: "A full course",
-        d: "Videos, booklets, practice and exams, ordered as a path.",
-        price: "600",
-      },
-      {
-        t: "Question bank or exam",
-        d: "Timed, auto-graded exams sold on their own.",
-        price: "80",
-      },
-      {
-        t: "Interactive booklet",
-        d: "Your PDF becomes an interactive study layer.",
-        price: "50",
-      },
-      {
-        t: "Revision bundle",
-        d: "A final review before the exam at its own price.",
-        price: "250",
-      },
-    ],
-    extras:
-      "Plus discount coupons at your rate and duration, and invite codes for private access.",
   },
   team: {
     title: "The Raiz team, with you all the way",
