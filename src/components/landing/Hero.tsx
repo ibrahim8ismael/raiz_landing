@@ -19,7 +19,7 @@ export function Hero() {
         />
         <div className="relative grid items-center gap-10 px-6 py-10 md:px-12 md:py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:py-16">
           <div>
-            <span className="enter bg-gold/15 text-gold inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold">
+            <span className="enter bg-gold/15 text-gold inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-bold sm:px-4 sm:text-sm">
               <span className="ping bg-gold size-2 rounded-full" aria-hidden />
               {h.badge}
             </span>
@@ -44,14 +44,20 @@ export function Hero() {
             </p>
 
             <div
-              className="enter mt-8 flex flex-wrap gap-3"
+              className="enter mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
               style={{ "--d": 5 } as React.CSSProperties}
             >
-              <a href={URLS.signup} className="btn btn-gold shine">
+              <a
+                href={URLS.signup}
+                className="btn btn-gold shine w-full sm:w-auto"
+              >
                 {h.cta}
                 <ArrowLeft size={18} className="fwd" aria-hidden />
               </a>
-              <a href={URLS.demo} className="btn btn-ghost-light">
+              <a
+                href={URLS.demo}
+                className="btn btn-ghost-light w-full sm:w-auto"
+              >
                 {h.cta2}
               </a>
             </div>

@@ -129,19 +129,21 @@ export function WhatIs() {
                 key={it.t}
                 data-reveal
                 style={{ "--i": i } as React.CSSProperties}
-                className="lift rounded-2xl bg-white p-6 shadow-[0_1px_0_var(--line)] sm:last:col-span-2 lg:last:col-span-1"
+                className="lift flex gap-4 rounded-2xl bg-white p-5 shadow-[0_1px_0_var(--line)] sm:block sm:p-6 sm:last:col-span-2 lg:last:col-span-1"
               >
                 <span
-                  className={`tile grid size-12 place-items-center rounded-xl ${TINTS[i]}`}
+                  className={`tile grid size-12 shrink-0 place-items-center rounded-xl ${TINTS[i]}`}
                 >
                   <Icon size={24} aria-hidden />
                 </span>
-                <h3 className="mt-5 text-[18px] leading-snug font-extrabold">
-                  {it.t}
-                </h3>
-                <p className="text-muted mt-2 text-[15px] leading-relaxed">
-                  {it.d}
-                </p>
+                <div>
+                  <h3 className="text-[18px] leading-snug font-extrabold sm:mt-5">
+                    {it.t}
+                  </h3>
+                  <p className="text-muted mt-1 text-[15px] leading-relaxed sm:mt-2">
+                    {it.d}
+                  </p>
+                </div>
               </article>
             );
           })}
@@ -235,11 +237,11 @@ export function Team() {
                 key={it.t}
                 data-reveal
                 style={{ "--i": i } as React.CSSProperties}
-                className="lift hover:border-gold/40 rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                className="lift hover:border-gold/40 flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:block sm:p-6"
               >
                 {i === 2 ? (
                   // Support card shows the real WhatsApp and Telegram marks
-                  <span className="tile inline-flex h-12 items-center gap-2.5 rounded-xl bg-white px-3">
+                  <span className="tile flex w-12 shrink-0 flex-col items-center justify-center gap-1.5 self-start rounded-xl bg-white py-2.5 sm:inline-flex sm:h-12 sm:w-auto sm:flex-row sm:gap-2.5 sm:px-3 sm:py-0">
                     <Image
                       src="/brand/social/whatsapp.svg"
                       alt=""
@@ -258,14 +260,16 @@ export function Team() {
                     />
                   </span>
                 ) : (
-                  <span className="tile bg-gold text-gold-ink grid size-12 place-items-center rounded-xl">
+                  <span className="tile bg-gold text-gold-ink grid size-12 shrink-0 place-items-center rounded-xl">
                     <Icon size={24} aria-hidden />
                   </span>
                 )}
-                <h3 className="mt-5 text-[18px] font-extrabold">{it.t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/70">
-                  {it.d}
-                </p>
+                <div>
+                  <h3 className="text-[18px] font-extrabold sm:mt-5">{it.t}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-white/70 sm:mt-2">
+                    {it.d}
+                  </p>
+                </div>
               </article>
             );
           })}
@@ -461,8 +465,8 @@ export function Footer() {
   const f = c.footer;
   return (
     <footer className="border-line bg-soft border-t">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-        <div>
+      <div className="wrap grid grid-cols-2 gap-x-4 gap-y-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)] md:py-14">
+        <div className="col-span-2 md:col-span-1">
           <Image
             src="/brand/logo-full-black.png"
             alt="Raiz"
@@ -472,8 +476,13 @@ export function Footer() {
           />
           <p className="text-muted mt-4 max-w-[300px] text-[15px]">{f.about}</p>
         </div>
-        {f.cols.map((col) => (
-          <div key={col.title}>
+        {f.cols.map((col, ci) => (
+          <div
+            key={col.title}
+            className={
+              ci === f.cols.length - 1 ? "col-span-2 md:col-span-1" : ""
+            }
+          >
             <h3 className="text-[15px] font-extrabold">{col.title}</h3>
             <ul className="text-muted mt-4 flex flex-col gap-2.5 text-[15px]">
               {col.links.map(([label, key]) => (
@@ -491,8 +500,10 @@ export function Footer() {
         ))}
       </div>
       <div className="wrap border-line flex flex-col gap-5 border-t py-7 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted me-2 text-[14px] font-bold">{f.pay}</span>
+        <div className="grid grid-cols-3 items-center gap-2 sm:flex sm:flex-wrap">
+          <span className="text-muted col-span-3 me-2 text-[14px] font-bold">
+            {f.pay}
+          </span>
           {f.payments.map((p, i) => (
             <span
               key={p}

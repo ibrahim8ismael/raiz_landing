@@ -28,14 +28,14 @@ export function Header() {
       }`}
     >
       <span className="progress" aria-hidden />
-      <div className="wrap flex h-[72px] items-center gap-6">
+      <div className="wrap flex h-[64px] items-center gap-3 sm:h-[72px] sm:gap-6">
         <a href="#top" className="shrink-0" aria-label="Raiz College">
           <Image
             src="/brand/logo-full-black.png"
             alt="Raiz"
             width={1024}
             height={700}
-            className="h-11 w-auto"
+            className="h-9 w-auto sm:h-11"
             priority
           />
         </a>
@@ -52,12 +52,12 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggle}
             aria-label={h.langLabel}
-            className="text-muted hover:text-ink inline-flex h-[42px] items-center gap-1.5 rounded-[10px] px-3 text-[15px] font-semibold"
+            className="text-muted hover:text-ink inline-flex h-[42px] items-center gap-1.5 rounded-[10px] px-2 text-[15px] font-semibold sm:px-3"
           >
             <Globe size={18} aria-hidden />
             <span className="hidden sm:inline">{h.lang}</span>
@@ -68,7 +68,10 @@ export function Header() {
           >
             {h.login}
           </a>
-          <a href={URLS.signup} className="btn btn-sm btn-navy">
+          <a
+            href={URLS.signup}
+            className="btn btn-sm btn-navy max-[359px]:px-3 max-[359px]:text-[14px]"
+          >
             {h.signup}
           </a>
           <button
