@@ -1,0 +1,120 @@
+/* Page shell for the captured sections. No CSS reset here: the sections rely on browser defaults. */
+
+/* The page-level scroll rules the captures set on their own body */
+body {
+  margin: 0;
+  background: #fff;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+/* Each wrapper stands in for the section's original page */
+.navigation-and-wallet-hero-root,
+.explore-ethereum-root,
+.send-receive-and-swap-root,
+.wallet-capabilities-root,
+.nft-experience-root,
+.watch-wallets-root,
+.understand-wallet-activity-root,
+.wallet-security-root,
+.onboarding-and-wallet-root,
+.latest-from-family-root,
+.details-and-real-time-root,
+.protect-your-assets-root,
+.organise-your-wallet-root,
+.see-everything-clearly-root,
+.friends-of-family-root,
+.frequently-asked-questions-root,
+.explore-family-download-call-root,
+.footer-root {
+  display: flow-root;
+  isolation: isolate;
+}
+
+/* An open dialog has to cover the sections that come after its own */
+.navigation-and-wallet-hero-root:has(.overlay),
+.nft-experience-root:has(.overlay),
+.watch-wallets-root:has(.overlay),
+.understand-wallet-activity-root:has(.overlay) {
+  position: relative;
+  z-index: 50;
+}
+
+/*
+ * Corrections measured against the original screenshots. The section files stay
+ * as captured; everything the captures lost between sections is restored here.
+ * "body >" outranks the sections' own scoped rules.
+ */
+
+/* 1. Hairlines between sections */
+body > .send-receive-and-swap-root::before,
+body > .watch-wallets-root::before,
+body > .understand-wallet-activity-root::before,
+body > .wallet-security-root::before,
+body > .latest-from-family-root::before,
+body > .friends-of-family-root::before,
+body > .frequently-asked-questions-root::before {
+  content: "";
+  display: block;
+  width: min(1024px, 100% - 48px);
+  height: 1px;
+  margin-inline: auto;
+  background: #f2f0ed;
+}
+/* Already drawn above */
+body > .watch-wallets-root #watch-wallets::before {
+  display: none;
+}
+body > .details-and-real-time-root .details {
+  border-top-color: #f2f0ed;
+}
+
+/* 2. The captures left 6px free for a scrollbar, which shifts these sections 3px left */
+body > .navigation-and-wallet-hero-root #section-root,
+body > .explore-ethereum-root main,
+body > .send-receive-and-swap-root main,
+body > .wallet-capabilities-root main,
+body > .nft-experience-root main,
+body > .understand-wallet-activity-root main {
+  width: 100%;
+}
+body > .wallet-security-root,
+body > .latest-from-family-root,
+body > .friends-of-family-root,
+body > .details-and-real-time-root main {
+  padding-right: 0;
+}
+body > .protect-your-assets-root .content-grid {
+  left: 0;
+}
+body > .organise-your-wallet-root .section-layout {
+  transform: none;
+}
+@media (min-width: 801px) {
+  body > .see-everything-clearly-root .detail {
+    margin-left: auto;
+    margin-right: max(24px, (100% - 1024px) / 2);
+  }
+}
+
+/* 3. Even 72px gaps between the "Details that matter" cards */
+@media (min-width: 769px) {
+  body > .details-and-real-time-root .details {
+    padding-bottom: 36px;
+  }
+}
+body > .organise-your-wallet-root {
+  padding-block: 36px;
+}
+body > .see-everything-clearly-root {
+  padding-block: 36px 108px;
+}
+@media (max-width: 768px) {
+  body > .see-everything-clearly-root {
+    padding-bottom: 48px;
+  }
+  /* This section is hidden on small screens, so its line goes too */
+  body > .friends-of-family-root::before {
+    display: none;
+  }
+}
