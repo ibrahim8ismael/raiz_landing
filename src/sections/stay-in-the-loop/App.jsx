@@ -10,7 +10,7 @@ export default function App() {
     <section className="community-section" aria-labelledby="community-title">
       <header className="section-heading">
         <h2 id="community-title">Stay in the loop</h2>
-        <p>Join the community and learn how other people get the most out of Craft.</p>
+        <p>Join the community and learn how other people get the most out of Raiz.</p>
       </header>
       <div className="card-stage">
         <div className="cloud cloud-top" aria-hidden="true"><img src="https://assets.21st.dev/42nd/studio/b2e85dd40926ff9515f33b7763b546978f6586ddf73f8ed73ba0864b14afd66f/assets/cloud.png" alt="" /></div>

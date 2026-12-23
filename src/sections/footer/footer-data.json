@@ -37,7 +37,7 @@
           ]
         },
         {
-          "label": "Imagine With Craft",
+          "label": "Imagine With Raiz",
           "href": "https://www.craft.do/imagine",
           "newTab": false
         },
@@ -92,7 +92,7 @@
           "newTab": false
         },
         {
-          "label": "Compare Craft",
+          "label": "Compare Raiz",
           "href": "https://www.craft.do/compare",
           "newTab": false
         },
@@ -193,22 +193,22 @@
       "title": "Download",
       "items": [
         {
-          "label": "Craft for iPhone",
+          "label": "Raiz for iPhone",
           "href": "https://apps.apple.com/us/app/craft-docs/id1487937127",
           "newTab": false
         },
         {
-          "label": "Craft for iPad",
+          "label": "Raiz for iPad",
           "href": "https://apps.apple.com/us/app/craft-docs/id1487937127",
           "newTab": false
         },
         {
-          "label": "Craft for Mac",
+          "label": "Raiz for Mac",
           "href": "https://res.craft.do/native/sparkle/Craft.dmg",
           "newTab": false
         },
         {
-          "label": "Craft for Windows",
+          "label": "Raiz for Windows",
           "newTab": false
         },
         {
@@ -226,12 +226,12 @@
           ]
         },
         {
-          "label": "Craft for Vision Pro",
+          "label": "Raiz for Vision Pro",
           "href": "https://apps.apple.com/us/app/craft-docs/id1487937127?platform=vision",
           "newTab": false
         },
         {
-          "label": "Craft for Android",
+          "label": "Raiz for Android",
           "href": "https://play.google.com/store/apps/details?id=com.craft.docs",
           "newTab": false
         }
