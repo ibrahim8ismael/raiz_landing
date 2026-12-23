@@ -1,0 +1,263 @@
+{
+  "columns": [
+    {
+      "title": "Product",
+      "items": [
+        {
+          "label": "Product Releases",
+          "href": "https://www.craft.do/whats-new",
+          "newTab": true
+        },
+        {
+          "label": "Features",
+          "newTab": false
+        },
+        {
+          "children": [
+            {
+              "label": "Write",
+              "href": "https://www.craft.do/write",
+              "newTab": false
+            },
+            {
+              "label": "Plan",
+              "href": "https://www.craft.do/plan",
+              "newTab": false
+            },
+            {
+              "label": "Organize",
+              "href": "https://www.craft.do/organize",
+              "newTab": false
+            },
+            {
+              "label": "Customize",
+              "href": "https://www.craft.do/customize",
+              "newTab": false
+            }
+          ]
+        },
+        {
+          "label": "Imagine With Craft",
+          "href": "https://www.craft.do/imagine",
+          "newTab": false
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "Pricing",
+          "href": "https://www.craft.do/pricing",
+          "newTab": false
+        },
+        {
+          "children": [
+            {
+              "label": "Education Plan",
+              "href": "https://www.craft.do/education",
+              "newTab": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Community",
+      "items": [
+        {
+          "label": "Slack",
+          "href": "https://craft.do/community",
+          "newTab": true
+        },
+        {
+          "label": "Reddit Community",
+          "href": "https://www.reddit.com/r/CraftDocs",
+          "newTab": true
+        },
+        {
+          "label": "X / Twitter",
+          "href": "https://x.com/craftdocsapp",
+          "newTab": true
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "Learn",
+          "href": "https://www.craft.do/learn",
+          "newTab": false
+        },
+        {
+          "label": "Use Cases",
+          "href": "https://www.craft.do/for",
+          "newTab": false
+        },
+        {
+          "label": "Compare Craft",
+          "href": "https://www.craft.do/compare",
+          "newTab": false
+        },
+        {
+          "label": "Getting Started Guide",
+          "href": "https://www.craft.do/getting-started",
+          "newTab": false
+        },
+        {
+          "label": "Template Gallery",
+          "href": "https://www.craft.do/templates",
+          "newTab": false
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "items": [
+        {
+          "label": "Help Center",
+          "href": "https://support.craft.do/",
+          "newTab": true
+        },
+        {
+          "label": "Contact Support",
+          "href": "mailto:feedback@craft.do",
+          "newTab": false
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "items": [
+        {
+          "label": "About us",
+          "href": "https://www.craft.do/about",
+          "newTab": false
+        },
+        {
+          "label": "Blog",
+          "href": "https://www.craft.do/blog",
+          "newTab": false
+        },
+        {
+          "label": "Careers",
+          "href": "https://www.craft.do/careers",
+          "newTab": true
+        },
+        {
+          "label": "Affiliate Program",
+          "href": "https://www.craft.do/affiliates",
+          "newTab": false
+        },
+        {
+          "label": "Media",
+          "href": "https://www.craft.do/media",
+          "newTab": false
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "Legal",
+          "newTab": false
+        },
+        {
+          "children": [
+            {
+              "label": "Terms",
+              "href": "https://www.craft.do/terms",
+              "newTab": true
+            },
+            {
+              "label": "Privacy Policy",
+              "href": "https://www.craft.do/privacy",
+              "newTab": true
+            },
+            {
+              "label": "Security",
+              "href": "https://www.craft.do/security",
+              "newTab": false
+            },
+            {
+              "label": "ESG",
+              "href": "https://www.craft.do/esg",
+              "newTab": true
+            },
+            {
+              "label": "Responsible Disclosure",
+              "href": "https://www.craft.do/security/responsible-disclosure",
+              "newTab": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Download",
+      "items": [
+        {
+          "label": "Craft for iPhone",
+          "href": "https://apps.apple.com/us/app/craft-docs/id1487937127",
+          "newTab": false
+        },
+        {
+          "label": "Craft for iPad",
+          "href": "https://apps.apple.com/us/app/craft-docs/id1487937127",
+          "newTab": false
+        },
+        {
+          "label": "Craft for Mac",
+          "href": "https://res.craft.do/native/sparkle/Craft.dmg",
+          "newTab": false
+        },
+        {
+          "label": "Craft for Windows",
+          "newTab": false
+        },
+        {
+          "children": [
+            {
+              "label": "Windows x64",
+              "href": "https://www.craft.do/download/desktop/Craft%20Installer.exe",
+              "newTab": false
+            },
+            {
+              "label": "Windows ARM64",
+              "href": "https://www.craft.do/download/desktop/Craft%20Installer%20arm64.exe",
+              "newTab": false
+            }
+          ]
+        },
+        {
+          "label": "Craft for Vision Pro",
+          "href": "https://apps.apple.com/us/app/craft-docs/id1487937127?platform=vision",
+          "newTab": false
+        },
+        {
+          "label": "Craft for Android",
+          "href": "https://play.google.com/store/apps/details?id=com.craft.docs",
+          "newTab": false
+        }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "href": "https://www.instagram.com/craftdocs",
+      "label": "Instagram",
+      "svg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" width=\"24\" height=\"24\" viewBox=\"2 2 20 20\"><path fill=\"currentColor\" d=\"M12.0027 3.99902C9.82843 3.99902 9.55556 4.00852 8.70158 4.04736C7.84929 4.08636 7.26752 4.22119 6.75847 4.41903C6.23192 4.62336 5.78525 4.89669 5.34026 5.34152C4.89493 5.7862 4.62139 6.23252 4.41624 6.75852C4.21776 7.26736 4.08265 7.84886 4.0443 8.70019C4.0061 9.55352 3.99609 9.82636 3.99609 11.999C3.99609 14.1717 4.00577 14.4435 4.04446 15.2969C4.08366 16.1485 4.21859 16.7299 4.4164 17.2385C4.62106 17.7647 4.89459 18.211 5.33975 18.6557C5.78459 19.1007 6.23125 19.3747 6.75747 19.579C7.26685 19.7769 7.84879 19.9117 8.70092 19.9507C9.55489 19.9895 9.82759 19.999 12.0017 19.999C14.1762 19.999 14.4482 19.9895 15.3022 19.9507C16.1545 19.9117 16.7369 19.7769 17.2463 19.579C17.7727 19.3747 18.2187 19.1007 18.6635 18.6557C19.1088 18.211 19.3824 17.7647 19.5875 17.2387C19.7843 16.7299 19.9194 16.1484 19.9594 15.297C19.9978 14.4437 20.0078 14.1717 20.0078 11.999C20.0078 9.82635 19.9978 9.55369 19.9594 8.70036C19.9194 7.84869 19.7843 7.26736 19.5875 6.75869C19.3824 6.23252 19.1088 5.78619 18.6635 5.34152C18.2182 4.89652 17.7728 4.62319 17.2458 4.41902C16.7354 4.22119 16.1533 4.08636 15.301 4.04736C14.447 4.00852 14.1751 3.99902 12.0002 3.99902H12.0027ZM11.2845 5.44069C11.4977 5.44036 11.7355 5.44069 12.0027 5.44069C14.1403 5.44069 14.3936 5.44836 15.2378 5.48669C16.0184 5.52236 16.442 5.65269 16.7242 5.76219C17.0978 5.90719 17.3642 6.08052 17.6442 6.36052C17.9244 6.64053 18.0979 6.90719 18.2433 7.28052C18.3529 7.56219 18.4835 7.98552 18.519 8.76553C18.5574 9.60886 18.5657 9.86219 18.5657 11.9972C18.5657 14.1322 18.5574 14.3855 18.519 15.2289C18.4833 16.0089 18.3529 16.4322 18.2433 16.7139C18.0982 17.0872 17.9244 17.353 17.6442 17.6329C17.364 17.9129 17.098 18.0862 16.7242 18.2312C16.4423 18.3412 16.0184 18.4712 15.2378 18.5069C14.3938 18.5452 14.1403 18.5535 12.0027 18.5535C9.86495 18.5535 9.6116 18.5452 8.76763 18.5069C7.98706 18.4709 7.56342 18.3405 7.28103 18.231C6.90742 18.086 6.64055 17.9127 6.36035 17.6327C6.08014 17.3527 5.90668 17.0867 5.76124 16.7132C5.65165 16.4315 5.52106 16.0082 5.48554 15.2282C5.44717 14.3849 5.4395 14.1315 5.4395 11.9952C5.4395 9.85886 5.44717 9.60685 5.48554 8.76353C5.52123 7.98352 5.65165 7.56019 5.76124 7.27819C5.90634 6.90486 6.08014 6.63819 6.36035 6.35819C6.64055 6.07819 6.90742 5.90486 7.28103 5.75953C7.56324 5.64952 7.98706 5.51953 8.76763 5.48369C9.50618 5.45035 9.7924 5.44036 11.2845 5.43868L11.2845 5.44069ZM16.2762 6.76902C15.7458 6.76902 15.3155 7.19853 15.3155 7.72869C15.3155 8.25869 15.7458 8.68869 16.2762 8.68869C16.8066 8.68869 17.2369 8.25869 17.2369 7.72869C17.2369 7.19869 16.8066 6.7687 16.2762 6.7687L16.2762 6.76902ZM12.0027 7.89069C9.73218 7.89069 7.89132 9.73019 7.89132 11.999C7.89132 14.2679 9.73218 16.1065 12.0027 16.1065C14.2732 16.1065 16.1134 14.2679 16.1134 11.999C16.1134 9.73019 14.2731 7.89069 12.0025 7.89069H12.0027ZM12.0027 9.33236C13.4765 9.33236 14.6714 10.5262 14.6714 11.999C14.6714 13.4717 13.4765 14.6657 12.0027 14.6657C10.5288 14.6657 9.33406 13.4717 9.33406 11.999C9.33406 10.5262 10.5288 9.33236 12.0027 9.33236Z\"></path></svg>"
+    },
+    {
+      "href": "https://www.youtube.com/@CraftDocs",
+      "label": "YouTube",
+      "svg": "<svg version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.861-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M10,15.464V8.536L16,12L10,15.464z\"></path></svg>"
+    },
+    {
+      "href": "https://x.com/craftdocsapp",
+      "label": "X",
+      "svg": "<svg width=\"20\" height=\"20\" viewBox=\"-4 -4 20 20\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"currentColor\"><path d=\"M7.23448 5.07857L11.6034 0H10.5681L6.77457 4.40965L3.74465 0H0.25L4.83183 6.66818L0.25 11.9938H1.28536L5.29148 7.3371L8.49129 11.9938H11.9859L7.23422 5.07857H7.23448ZM5.81641 6.72692L5.35217 6.06292L1.65842 0.779407H3.24868L6.22958 5.04337L6.69381 5.70737L10.5686 11.2499H8.97837L5.81641 6.72718V6.72692Z\"></path></svg>"
+    },
+    {
+      "href": "https://www.linkedin.com/company/craftdocs",
+      "label": "LinkedIn",
+      "svg": "<svg width=\"12\" height=\"12\" viewBox=\"-3 -3 18 18\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-6 w-6\" fill=\"currentColor\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M11.7782 11.7782H9.40391V7.73424C9.40391 6.62549 8.98261 6.00589 8.10503 6.00589C7.15035 6.00589 6.65156 6.65068 6.65156 7.73424V11.7782H4.3634V4.07451H6.65156V5.1122C6.65156 5.1122 7.33955 3.83915 8.97433 3.83915C10.6084 3.83915 11.7782 4.83698 11.7782 6.9007V11.7782ZM1.63362 3.06577C0.854224 3.06577 0.222656 2.42925 0.222656 1.64421C0.222656 0.85918 0.854224 0.222656 1.63362 0.222656C2.41302 0.222656 3.04421 0.85918 3.04421 1.64421C3.04421 2.42925 2.41302 3.06577 1.63362 3.06577ZM0.452112 11.7782H2.83808V4.07451H0.452112V11.7782Z\"></path></svg>"
+    }
+  ]
+}
